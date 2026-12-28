@@ -11,47 +11,39 @@ body {
     color: var(--chalk);
     font-family: 'Instrument Sans', Arial, sans-serif;
 }
-header
-{
+/* Top bar */
+header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    height: 10vh;
-
-    padding: 5px 15px;
-    border-bottom: solid 1px #e17055;
-    box-shadow: 5px 2px #e17055;
-    background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
-    color: #2d3436;
+    padding: 24px 48px;
 }
 
-header img
-{
-    height: 100%;
+/* Snip logo */
+header img {
+    height: 72px;
+    margin-right: 16px;
+    cursor: pointer;
 }
 
-header div{
-    height: 100%;
+header div {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
 }
 
-header #links
-{
-    gap: 20px;
-    justify-content: flex-start;
-    align-items: flex-end;
-    padding-right: 20px;
+/* Home, Profile and View Cart */
+header #links {
+    gap: 32px;
 }
 
 header a {
-    color: #2d3436;
+    color: var(--chalk);
     text-decoration: none;
 }
 
 header a:hover {
-    color: #e17055;
+    text-decoration: underline dashed;
+    text-underline-offset: 6px;
 }
 
 header .cart
