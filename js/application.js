@@ -28,6 +28,16 @@ function showImageDetailForm(product, imageUrl)
     templateBuilder.build('image-detail',imageDetail,'login')
 }
 
+// Cut the logo, sew it back together and go home
+function snipLogo(logo)
+{
+    logo.classList.remove("cutting");
+    void logo.offsetWidth; // Lets the animation play again
+    logo.classList.add("cutting");
+
+    loadHome();
+}
+
 function loadHome()
 {
     templateBuilder.build('home',{},'main')

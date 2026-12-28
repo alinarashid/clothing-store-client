@@ -1,7 +1,11 @@
 
 {{#loggedin}}
 <div id="links">
-    <img src="/images/snip.svg" alt="Snip" onclick="loadHome()">
+    <div class="snip" onclick="snipLogo(this)">
+        <img class="logo-top" src="/images/snip.svg" alt="Snip">
+        <img class="logo-bottom" src="/images/snip.svg" alt="">
+        <div class="thread"></div>
+    </div>
     <a href="#" onclick="loadHome()">Home</a>
     <a href="#" onclick="editProfile()">Profile</a>
     <a href="#" onclick="showCart()">View Cart</a>
@@ -17,7 +21,11 @@
 {{/loggedin}}
 {{#loggedout}}
 <div id="links">
-    <img src="/images/snip.svg" alt="Snip" onclick="loadHome()">
+    <div class="snip" onclick="snipLogo(this)">
+        <img class="logo-top" src="/images/snip.svg" alt="Snip">
+        <img class="logo-bottom" src="/images/snip.svg" alt="">
+        <div class="thread"></div>
+    </div>
     <a href="#" onclick="loadHome()">Home</a>
 </div>
 

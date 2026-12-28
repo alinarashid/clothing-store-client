@@ -45,6 +45,62 @@ header a:hover {
     text-decoration: underline dashed;
     text-underline-offset: 6px;
 }
+/* Snip logo: two copies of the same picture, stacked */
+header .snip {
+    position: relative;
+    margin-right: 16px;
+    cursor: pointer;
+}
+
+header .snip img {
+    margin: 0;
+}
+
+header .snip .logo-top {
+    clip-path: polygon(0 0, 100% 0, 100% 39%, 0 62%);
+}
+
+header .snip .logo-bottom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    clip-path: polygon(0 61%, 100% 38%, 100% 100%, 0 100%);
+}
+
+/* The dashed cutting line */
+header .snip .thread {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--paper) 0 7px, transparent 7px 12px);
+    transform: rotate(-8deg);
+    opacity: 0;
+}
+
+/* Play the animation while the logo has the "cutting" class */
+.cutting .logo-top    { animation: cut-top 1.5s ease-in-out; }
+.cutting .logo-bottom { animation: cut-bottom 1.5s ease-in-out; }
+.cutting .thread      { animation: draw-thread 1.5s linear; }
+
+@keyframes cut-top {
+    0%, 28%, 78%, 100% { transform: none; }
+    42%, 58% { transform: translate(5px, -7px) rotate(3deg); }
+}
+
+@keyframes cut-bottom {
+    0%, 28%, 78%, 100% { transform: none; }
+    42%, 58% { transform: translate(-5px, 7px) rotate(-3deg); }
+}
+
+@keyframes draw-thread {
+    0% { opacity: 1; clip-path: inset(0 100% 0 0); }
+    26% { opacity: 1; clip-path: inset(0); }
+    29%, 76% { opacity: 0; clip-path: inset(0); }
+    78%, 90% { opacity: 1; clip-path: inset(0); }
+    100% { opacity: 0; clip-path: inset(0); }
+}
 
 header .cart
 {
