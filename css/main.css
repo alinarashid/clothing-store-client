@@ -189,9 +189,25 @@ main > .content-form .cart-item
     width:100%;
 }
 
-.product > .add-button
-{
+/* Keep every button at the bottom of its card */
+.product > .add-button {
     display: flex;
+    margin-top: auto;
+}
+
+/* Buttons that look like text */
+.text-button {
+    background: none;
+    border: none;
+    padding: 8px 0;
+    color: var(--chalk);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.text-button:hover {
+    text-decoration-style: dashed;
 }
 
 .visible
