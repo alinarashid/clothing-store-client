@@ -40,6 +40,11 @@ header #links {
     gap: 32px;
 }
 
+/* Welcome, Log out and the cart */
+header .account {
+    gap: 32px;
+}
+
 header a {
     color: var(--chalk);
     text-decoration: none;
