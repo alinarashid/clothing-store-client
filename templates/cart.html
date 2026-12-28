@@ -1,16 +1,37 @@
+{{#hasItems}}
+<div class="page">
+    <div class="cart-header">
+        <h1>Cart</h1>
+        <button class="text-button" onclick="cartService.clearCart()">Clear cart</button>
+    </div>
+    <div class="stitch"></div>
 
-<div class="filter-box">
-  &nbsp;
+    {{#items}}
+    <div class="cart-row">
+        <img src="./images/products/{{imageUrl}}" alt="{{name}}">
+        <div class="cart-info">
+            <h4>{{name}}</h4>
+            <span>${{price}}</span>
+            <p>{{description}}</p>
+        </div>
+        <div class="quantity">
+            <button aria-label="One fewer" onclick="cartService.updateQuantity({{productId}}, {{less}})">−</button>
+            <span>{{quantity}}</span>
+            <button aria-label="One more" onclick="cartService.updateQuantity({{productId}}, {{more}})">+</button>
+        </div>
+        <strong class="line-total">${{lineTotal}}</strong>
+        <button class="text-button" onclick="cartService.removeItem({{productId}})">Remove</button>
+    </div>
+    <div class="stitch"></div>
+    {{/items}}
 
+    <div class="total">Total <strong>${{total}}</strong></div>
 </div>
-<div id="content" class="content-form">
-  <div class="cart-header">
-    <h1>Cart</h1>
-    <button class="btn btn-danger" onclick="clearCart()">Clear</button>
-  </div>
-<div id="cart-item-list">
+{{/hasItems}}
+
+{{#isEmpty}}
+<div class="page empty-cart">
+    <h1>Nothing snipped yet.</h1>
+    <button class="text-button" onclick="loadHome()">Find something to wear</button>
 </div>
-
-</div>
-
-
+{{/isEmpty}}
