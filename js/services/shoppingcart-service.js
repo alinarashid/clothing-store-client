@@ -148,7 +148,8 @@ class ShoppingCartService {
     updateCartDisplay()
     {
         try {
-            const itemCount = this.cart.items.length;
+            // Add up the quantity of every item, not just the number of rows
+            const itemCount = this.cart.items.reduce((sum, item) => sum + item.quantity, 0);
             const cartControl = document.getElementById("cart-items")
 
             cartControl.innerText = itemCount;
