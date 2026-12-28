@@ -27,10 +27,13 @@ class ProfileService
         axios.put(url, profile)
              .then(() => {
                  const data = {
-                     message: "The profile has been updated."
+                     message: "All sewn up. Your profile is saved."
                  };
 
                  templateBuilder.append("message", data, "errors")
+
+                 // Show the saved profile again, without the boxes
+                 this.loadProfile();
              })
              .catch(error => {
                  const data = {

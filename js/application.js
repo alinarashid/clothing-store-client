@@ -51,6 +51,14 @@ function editProfile()
     profileService.loadProfile();
 }
 
+// Show the boxes so the profile can be changed
+function startEditing()
+{
+    const form = document.getElementById("profile-form");
+    form.classList.add("editing");
+    form.querySelectorAll("input").forEach(input => input.readOnly = false);
+}
+
 function saveProfile()
 {
     const firstName = document.getElementById("firstName").value;

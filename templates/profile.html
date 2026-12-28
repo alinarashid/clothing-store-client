@@ -1,42 +1,45 @@
+<div class="page small-page">
+    <h1>Hi{{#firstName}}, {{firstName}}{{/firstName}}</h1>
+    <div class="stitch"></div>
 
-<div class="filter-box">
-  &nbsp;
+    <form id="profile-form" class="profile" onsubmit="saveProfile(); return false;">
+        <div class="field half">
+            <label for="firstName">First name</label>
+            <input id="firstName" value='{{firstName}}' placeholder="Not added yet" readonly>
+        </div>
+        <div class="field half">
+            <label for="lastName">Last name</label>
+            <input id="lastName" value='{{lastName}}' placeholder="Not added yet" readonly>
+        </div>
+        <div class="field half">
+            <label for="phone">Phone</label>
+            <input id="phone" value='{{phone}}' placeholder="Not added yet" readonly>
+        </div>
+        <div class="field half">
+            <label for="email">Email</label>
+            <input id="email" value='{{email}}' placeholder="Not added yet" readonly>
+        </div>
+        <div class="field">
+            <label for="address">Address</label>
+            <input id="address" value='{{address}}' placeholder="Not added yet" readonly>
+        </div>
+        <div class="field half">
+            <label for="city">City</label>
+            <input id="city" value='{{city}}' placeholder="Not added yet" readonly>
+        </div>
+        <div class="field tiny">
+            <label for="state">State</label>
+            <input id="state" value='{{state}}' placeholder="–" readonly>
+        </div>
+        <div class="field third">
+            <label for="zip">Zip</label>
+            <input id="zip" value='{{zip}}' placeholder="–" readonly>
+        </div>
 
-</div>
-<div id="content" class="content-form">
-  <h1>Profile</h1>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="firstName" value='{{firstName}}'>
-    <label for="firstName">First Name</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="lastName" value='{{lastName}}'>
-    <label for="lastName">Last Name</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="phone" value='{{phone}}'>
-    <label for="phone">Phone</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="email" value='{{email}}'>
-    <label for="email">Email</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="address" value='{{address}}'>
-    <label for="address">Address</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="city" value='{{city}}'>
-    <label for="city">City</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="state" value='{{state}}'>
-    <label for="state">State</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="zip" value='{{zip}}'>
-    <label for="zip">Zip</label>
-  </div>
-
-  <button class="btn btn-outline-danger" onclick="saveProfile()">Update</button>
+        <div class="field actions">
+            <button type="button" class="text-button view-only" onclick="startEditing()">Edit</button>
+            <button type="submit" class="text-button edit-only">Save changes</button>
+            <button type="button" class="text-button edit-only" onclick="editProfile()">Cancel</button>
+        </div>
+    </form>
 </div>
