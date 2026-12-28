@@ -156,6 +156,34 @@ main > .content-form .cart-item
     margin: 8px 0;
 }
 
+/* Stitches around a product on hover */
+.product:hover {
+    --across: linear-gradient(90deg, var(--chalk) 50%, transparent 50%);
+    --down: linear-gradient(var(--chalk) 50%, transparent 50%);
+
+    background:
+            var(--across) 0 0 / 16px 1px repeat-x,
+            var(--across) 0 100% / 16px 1px repeat-x,
+            var(--down) 0 0 / 1px 16px repeat-y,
+            var(--down) 100% 0 / 1px 16px repeat-y;
+
+    animation: stitch 0.9s linear infinite;
+}
+
+/* Slide the stitches along by one dash and one gap */
+@keyframes stitch {
+    to {
+        background-position: 16px 0, -16px 100%, 0 -16px, 100% 16px;
+    }
+}
+
+/* Keep them still for people who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+    .product:hover {
+        animation: none;
+    }
+}
+
 .modal-body img
 {
     width:100%;
