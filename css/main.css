@@ -17,6 +17,10 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 24px 48px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
 }
 
 /* Snip logo */
@@ -125,11 +129,14 @@ main {
     gap: 48px;
     padding: 0 48px;
     margin-top: 15px;
-    height: 87vh;
 }
 
+/* Filters stay in view while you scroll */
 main > .filter-box {
     padding-top: 20px;
+    position: sticky;
+    top: 120px;
+    align-self: start;
 }
 
 /* Rectangle dropdowns */
@@ -175,8 +182,7 @@ main > .content
     grid-template-columns: repeat(4, 1fr);
     align-content: start;
     width: 100%;
-    height: 87vh;
-    overflow: scroll;
+
 }
 
 main > .content-form
@@ -313,7 +319,7 @@ main > .content-form .cart-item
 {
     display: flex;
     justify-content: center;
-    position: absolute;
+    position: fixed;
     top: 0;
     background-color: #777777aa;
     width: 100vw;
@@ -329,7 +335,9 @@ main > .content-form .cart-item
 
 #errors
 {
-    position: absolute;
+    position: fixed;
+    top: 120px;
+    z-index: 20;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
