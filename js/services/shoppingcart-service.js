@@ -113,6 +113,22 @@ class ShoppingCartService {
         this.loadCartPage();
     }
 
+    // Turn the cart into an order
+    checkout()
+    {
+        axios.post(`${config.baseUrl}/orders`, {})
+            .then(response => {
+                const data = {
+                    message: `Thank you! Order #${response.data.orderId} is all sewn up.`
+                };
+                templateBuilder.append("message", data, "errors");
+
+                // The API emptied the cart, so show it empty
+                this.refreshCart({ items: {}, total: 0 });
+            })
+            .catch(() => templateBuilder.append("error", { error: "Checkout failed." }, "errors"));
+    }
+
     clearCart()
     {
 
